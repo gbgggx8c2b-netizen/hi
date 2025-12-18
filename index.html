@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Roro 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root{
+      --dark:#020617;
+      --light:#fde8ef;
+      --pink:#fb7185;
+      --red:#e11d48;
+      --white:#ffffff;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+
+    body{
+      font-family:'Segoe UI',Tahoma,sans-serif;
+      background:var(--dark);
+      color:var(--white);
+      overflow:hidden;
+      transition:background 2s ease;
+    }
+
+    body.light{
+      background:linear-gradient(180deg,#fff1f2,var(--light));
+      color:#111827;
+      overflow:auto;
+    }
+
+    .center{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    h1{
+      font-size:2.2rem;
+      margin-bottom:15px;
+      animation:fade 2s ease;
+    }
+
+    p{
+      max-width:500px;
+      font-size:1.1rem;
+      opacity:.9;
+    }
+
+    button{
+      margin-top:30px;
+      padding:14px 30px;
+      font-size:1rem;
+      border:none;
+      border-radius:40px;
+      background:var(--pink);
+      color:white;
+      cursor:pointer;
+      transition:transform .3s,box-shadow .3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      box-shadow:0 10px 25px rgba(0,0,0,.3);
+    }
+
+    /* hearts */
+    .heart{
+      position:fixed;
+      bottom:-20px;
+      color:var(--red);
+      font-size:20px;
+      animation:float 6s linear infinite;
+      opacity:.7;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0) scale(1);opacity:.8}
+      100%{transform:translateY(-120vh) scale(1.6);opacity:0}
+    }
+
+    @keyframes fade{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    /* gallery */
+    .gallery{
+      display:none;
+      padding:80px 20px;
+      animation:fade 2s ease;
+    }
+
+    .photo{
+      max-width:220px; /* حجم أصغر */
+      margin:0 auto 40px;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(0,0,0,.25);
+    }
+
+    .photo img{
+      width:100%;
+      display:block;
+    }
+
+    .message{
+      max-width:600px;
+      margin:0 auto;
+      font-size:1.15rem;
+      line-height:1.9;
+    }
+
+    audio{display:none}
+  </style>
+</head>
+<body>
+
+  <!-- Music -->
+  <audio id="music" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- First Screen -->
+  <div class="center" id="screen1">
+    <h1>فيه وقت كنت فيه لوحدي</h1>
+    <p> والدنيا كلها كانت وحشه في عيني </p>
+    <button onclick="next()">إضغطي هنا</button>
+  </div>
+
+  <!-- Gallery & Message -->
+  <div class="gallery" id="screen2">
+    <div class="photo">
+      <!-- الصورة الجديدة -->
+      <img src="22220af2-cbc0-4fac-94fa-6d939d9b0865.jpg" alt="us" />
+    </div>
+
+    <div class="message">
+      <p>
+        بعدها جت نور عيني <br><br>
+        وكل حاجة كانت غامقة بقت اجمل<br>
+        وكأني لقيت روحي من غير ما أدور.<br><br>
+           يمكن بنتخانق مع بعض شويه ثغننين قد كده <br>
+        بس الحقيقة إن أكتر وقت بحس فيه بنفسي<br>
+         هو الوقت اللي بكون فيه معاكي  .<br><br>
+        ربنا يخليكي ليا يارب وميحرمنيش منك ابدا يا اجمل رورو
+        ودايما مع بعض يروحي وعايزك تعرفي ان اختياري ليكي عمره م كان صدفه
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function next(){
+      document.body.classList.add('light');
+      document.getElementById('screen1').style.display='none';
+      document.getElementById('screen2').style.display='block';
+      document.getElementById('music').play();
+      hearts();
+    }
+
+    function hearts(){
+      setInterval(()=>{
+        const h=document.createElement('div');
+        h.className='heart';
+        h.innerHTML='❤';
+        h.style.left=Math.random()*100+'vw';
+        h.style.animationDuration=(Math.random()*3+4)+'s';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),7000);
+      },400);
+    }
+  </script>
+
+</body>
+</html>
